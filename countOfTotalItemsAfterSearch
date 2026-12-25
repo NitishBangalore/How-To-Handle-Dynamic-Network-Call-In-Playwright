@@ -1,0 +1,12 @@
+import { test, expect } from '@playwright/test';
+
+test("Launch URL", async ({ page }) => {
+  await page.goto("https://www.amazon.in/");
+  await page.locator("#twotabsearchtextbox").fill("iphone");
+  await page.locator("input#nav-search-submit-button").click()
+  await page.locator("[cel_widget_id*='MAIN-SEARCH_RESULTS']").last().waitFor();// Wait for list to load
+  const TotalItems = await page.locator("[cel_widget_id*='MAIN-SEARCH_RESULTS']")
+  console.log(await TotalItems.count())
+
+
+});
